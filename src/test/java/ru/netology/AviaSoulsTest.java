@@ -76,4 +76,14 @@ public class AviaSoulsTest {
         Ticket[] actual = manager.searchAndSortBy("KZN", "LED", timeComparator);
         assertEquals(0, actual.length);
     }
+
+    @Test
+    void compareToShouldCompareByPrice() {
+        Ticket cheaper = new Ticket(10, 3000, "SVO", "LED", 900, 1000);
+        Ticket expensive = new Ticket(11, 6000, "SVO", "LED", 900, 1000);
+
+        assertTrue(cheaper.compareTo(expensive) < 0);
+        assertTrue(expensive.compareTo(cheaper) > 0);
+        assertEquals(0, cheaper.compareTo(new Ticket(12, 3000, "SVO", "LED", 900, 1000)));
+    }
 }
